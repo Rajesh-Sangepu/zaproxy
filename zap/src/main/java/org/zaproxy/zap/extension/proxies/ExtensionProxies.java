@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.UnknownHostException;
+import javax.net.ssl.SSLServerSocketFactory;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -247,7 +248,8 @@ public class ExtensionProxies extends ExtensionAdaptor implements OptionsChanged
     protected boolean canListenOn(String address, int port) {
         ServerSocket socket = null;
         try {
-            socket = new ServerSocket(port, 5, InetAddress.getByName(address));
+            SSLServerSocketFactory factory = (SSLServerSocketFactory) SSLServerSocketFactory.getDefault();
+            socket = factory.createServerSocket(port, 5, InetAddress.getByName(address));
             return true;
         } catch (IOException e) {
             return false;
